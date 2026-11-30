@@ -1,6 +1,6 @@
 // JS for paginating card rows
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   const cards = Array.from(document.querySelectorAll('.card'));
   const cardsPerPage = 5;
   const pagination = document.querySelector('.pagination');
@@ -12,21 +12,21 @@ document.addEventListener('DOMContentLoaded', function() {
       card.style.display = (i >= (page - 1) * cardsPerPage && i < page * cardsPerPage) ? '' : 'none';
     });
     // Update pagination
-      const pageItems = pagination.querySelectorAll('.page-item');
-      pageItems.forEach((item, idx) => {
-        item.classList.remove('active', 'disabled');
-        // idx 0: Previous, idx 1..N: pages, idx N+1: Next
-        if (idx === page) {
-          item.classList.add('active');
-        }
-        if ((idx === 0 && page === 1) || (idx === pageItems.length - 1 && page === totalPages)) {
-          item.classList.add('disabled');
-        }
-      });
+    const pageItems = pagination.querySelectorAll('.page-item');
+    pageItems.forEach((item, idx) => {
+      item.classList.remove('active', 'disabled');
+      // idx 0: Previous, idx 1..N: pages, idx N+1: Next
+      if (idx === page) {
+        item.classList.add('active');
+      }
+      if ((idx === 0 && page === 1) || (idx === pageItems.length - 1 && page === totalPages)) {
+        item.classList.add('disabled');
+      }
+    });
   }
 
   // Add click listeners
-  pagination.addEventListener('click', function(e) {
+  pagination.addEventListener('click', function (e) {
     if (e.target.classList.contains('page-link')) {
       e.preventDefault(); // Always prevent default scroll
       const text = e.target.textContent.trim();
